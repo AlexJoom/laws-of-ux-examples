@@ -581,3 +581,12 @@ a { color: var(--accent); }
 }
 .law-film .law-film-toggle:hover { background: rgba(28, 33, 48, .92); }
 .law-film figcaption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: .6rem; }
+
+/* Plain title first, the official law name as a small label */
+.law-intro .law-eyebrow {
+  font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 .4rem;
+}
+.law-card .card-law { font-size: .75rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); margin-top: -.15rem; }
+.hero .hero-sub { font-size: 1.25rem; color: var(--ink); font-weight: 600; margin-bottom: .8rem; }
+.hero .hero-credit { font-size: .85rem; }
