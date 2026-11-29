@@ -1,0 +1,49 @@
+.hick .hick-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; height: 28px; }
+.hick .hick-title { font-size: 17px; font-weight: 700; color: var(--ss-text-strong); white-space: nowrap; }
+
+/* The annotation chip, as in Doherty */
+.hick .hick-chip {
+  font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 250ms, transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+.hick .hick-chip[data-on] { opacity: 1; transform: none; }
+.hick .hick-chip--bad { background: #fdeaea; color: #dc2626; }
+.hick .hick-chip--good { background: #e8f6ec; color: #15803d; }
+
+/* Before: six billing options, six plans, eight add-ons */
+.hick .hick-seg { width: 100%; font-size: 11.5px; }
+.hick .hick-seg .ss-seg__option { white-space: nowrap; padding: 0 2px; color: var(--ss-text); }
+.hick .hick-seg .ss-seg__option[data-on] { color: var(--ss-text-strong); }
+.hick .hick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.hick .hick-old {
+  border: 1px solid var(--ss-line); border-radius: 8px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: border-color 150ms, background-color 150ms;
+}
+.hick .hick-old[data-hover] { border-color: #a5a8f0; background: #f7f7fe; }
+.hick .hick-old__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.hick .hick-old__name { font-size: 13px; font-weight: 700; color: var(--ss-text-strong); }
+.hick .hick-old__price { font-size: 13px; font-weight: 700; color: var(--ss-text-strong); }
+.hick .hick-lines { display: flex; flex-direction: column; gap: 5px; }
+.hick .hick-old__btn { align-self: flex-start; }
+.hick .hick-addons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.hick .hick-addons__label { font-size: 12px; font-weight: 600; color: var(--ss-text); margin-right: 2px; }
+.hick .hick-addon { font-size: 11.5px; color: var(--ss-text); border: 1px solid var(--ss-line); border-radius: 999px; padding: 3px 9px; }
+
+/* After: three plans, one marked as the safe pick */
+.hick .hick-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.hick .hick-new {
+  border: 1px solid var(--ss-line); border-radius: 12px; padding: 14px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.hick .hick-new[data-top] { border: 2px solid var(--ss-accent); padding: 13px; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.12); }
+.hick .hick-pop { font-size: 11px; font-weight: 700; color: var(--ss-accent); height: 15px; line-height: 15px; text-transform: none; }
+.hick .hick-new__name { font-size: 14px; font-weight: 700; color: var(--ss-text-strong); }
+.hick .hick-new__price { font-size: 22px; font-weight: 800; color: var(--ss-text-strong); letter-spacing: -.01em; line-height: 1.3; }
+.hick .hick-new__unit { font-size: 13px; font-weight: 500; color: var(--ss-text); margin-left: 2px; }
+.hick .hick-lines--new { gap: 8px; margin: 10px 0 14px; }
+.hick .hick-new__btn { width: 100%; }
+.hick .hick-compare { margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--ss-accent); text-align: center; }
+.hick .hick-faq { margin-top: 30px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }

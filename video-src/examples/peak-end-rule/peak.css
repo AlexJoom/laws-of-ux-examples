@@ -1,0 +1,72 @@
+.law.pe .pe-content { position: relative; }
+
+/* The journey strip: an annotation of Maria's mood at each step */
+.law.pe .pe-strip {
+  display: flex; justify-content: space-between;
+  padding: 0 0 14px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--ss-line); position: relative;
+}
+.law.pe .pe-strip::before {
+  content: ''; position: absolute; left: 33px; right: 33px; top: 17px; height: 2px; background: #e1e4ec;
+}
+.law.pe .pe-step { width: 66px; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; }
+.law.pe .pe-face {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 15px; font-weight: 700; box-sizing: border-box;
+}
+.law.pe .pe-face[data-mood="good"] { background: #e8f6ec; color: #15803d; }
+.law.pe .pe-face[data-mood="meh"] { background: #fdf3dc; color: #b45309; }
+.law.pe .pe-face[data-mood="bad"] { background: #fdeaea; color: #dc2626; }
+.law.pe .pe-face[data-mood="wait"] { background: #fff; color: var(--ss-text); border: 1.5px dashed #c8ccd8; }
+.law.pe .pe-face--big[data-mood="bad"] { background: #dc2626; color: #fff; }
+.law.pe .pe-face--big[data-mood="good"] { background: #15803d; color: #fff; }
+.law.pe .pe-step-label { font-size: 12.5px; color: var(--ss-text); line-height: 1.3; }
+.law.pe .pe-step-label--end { font-weight: 700; color: var(--ss-text-strong); }
+
+/* Before: the cold end */
+.law.pe .pe-title { font-size: 19px; font-weight: 700; color: var(--ss-text-strong); line-height: 1.3; }
+.law.pe .pe-title--big { font-size: 22px; }
+.law.pe .pe-body { font-size: 14px; color: var(--ss-text); line-height: 1.4; margin-top: 3px; }
+.law.pe .pe-warn {
+  display: flex; align-items: center; gap: 8px; margin-top: 14px;
+  padding: 10px 12px; border-radius: 8px; background: #fdf3dc; color: #92400e;
+  font-size: 13.5px; font-weight: 600; line-height: 1.3;
+}
+.law.pe .pe-warn svg { flex: none; }
+.law.pe .pe-ad {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px;
+  padding: 12px 14px; border-radius: 10px; background: linear-gradient(120deg, #1e2a4a, #34406a); color: #fff;
+}
+.law.pe .pe-ad-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.law.pe .pe-ad-sub { font-size: 13px; opacity: .85; line-height: 1.3; margin-top: 2px; }
+.law.pe .pe-ad .ss-button { flex: none; }
+
+.law.pe .pe-survey {
+  position: absolute; right: 24px; top: 236px; width: 250px; padding: 16px;
+  --ss-popover-shadow: 0 12px 40px rgba(20, 24, 40, .22), 0 0 0 1px rgba(20, 24, 40, .06);
+  display: grid; gap: 10px; justify-items: start; border-radius: 12px;
+}
+.law.pe .pe-x { position: absolute; top: 12px; right: 12px; color: var(--ss-text); display: flex; }
+.law.pe .pe-survey-title { font-size: 14px; font-weight: 700; color: var(--ss-text-strong); line-height: 1.35; padding-right: 18px; }
+.law.pe .pe-stars { display: flex; gap: 4px; color: #c4c8d4; }
+
+/* After: the warm end */
+.law.pe .pe-hero { display: flex; align-items: center; gap: 14px; }
+.law.pe .pe-ok { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #15803d; color: #fff; }
+.law.pe .pe-steps { margin-top: 14px; }
+.law.pe .pe-row {
+  display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--ss-line);
+}
+.law.pe .pe-num {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: #eceafe; color: var(--ss-accent); font-size: 13px; font-weight: 700;
+}
+.law.pe .pe-row-t { font-size: 14.5px; font-weight: 600; color: var(--ss-text-strong); line-height: 1.3; }
+.law.pe .pe-row-d { font-size: 14px; font-weight: 700; color: var(--ss-accent); white-space: nowrap; }
+.law.pe .pe-promise {
+  display: flex; align-items: center; gap: 8px; margin-top: 14px;
+  padding: 10px 12px; border-radius: 8px; background: #e8f6ec; color: #15803d;
+  font-size: 14px; font-weight: 600; line-height: 1.3;
+}
+.law.pe .pe-promise svg { flex: none; }

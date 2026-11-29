@@ -1,0 +1,53 @@
+.law.park .park-title { font-size: 20px; font-weight: 700; color: var(--ss-text-strong); line-height: 1.3; }
+.law.park .park-sub { font-size: 14px; color: var(--ss-text); line-height: 1.35; margin-top: 2px; }
+.law.park .park-label { font-size: 14px; font-weight: 600; color: var(--ss-text-strong); margin: 14px 0 6px; line-height: 1.3; }
+
+.law.park .ss-field { display: grid; gap: 6px; }
+.law.park .ss-field__label { font-size: 14px; font-weight: 600; color: var(--ss-text-strong); }
+.law.park .ss-field__box { height: 40px; }
+.law.park .ss-field__chars { font-size: 15px; }
+
+/* BEFORE: the long form, scrolled by the page */
+.law.park .park-clip { overflow: hidden; }
+.law.park .park-long { transition: transform 1200ms cubic-bezier(0.45, 0, 0.1, 1); will-change: transform; }
+.law.park .park-long[data-down="1"] { transform: translateY(-280px); }
+.law.park .park-long[data-down="2"] { transform: translateY(-560px); }
+.law.park .park-clip { mask-image: linear-gradient(to bottom, #000, #000); }
+.law.park .park-clip[data-down] { mask-image: linear-gradient(to bottom, transparent, #000 40px); }
+.law.park .park-opt { font-weight: 400; color: var(--ss-text); }
+.law.park .park-textarea { height: 110px; border: 1px solid var(--ss-line-strong, #d5d9e2); border-radius: var(--ss-radius-md, 8px); background: var(--ss-surface); }
+.law.park .park-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 14px; }
+
+.law.park .park-actions { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+.law.park .park-draft { height: 42px; padding: 0 20px; font-size: 15px; font-weight: 700; }
+.law.park .park-weak { font-size: 13px; color: var(--ss-text); text-decoration: underline; }
+
+/* AFTER: four fields with a clear end */
+.law.park .park-titlerow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.law.park .park-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px; }
+.law.park .park-chev { color: var(--ss-text); margin-left: auto; flex: none; }
+.law.park .park-cat .ss-field__text { flex: 1; }
+.law.park .park-drop {
+  display: flex; align-items: center; height: 48px; padding: 0 14px; box-sizing: border-box;
+  border: 1.5px dashed #c8ccd8; border-radius: 10px; background: #fafbfd;
+  transition: background-color 200ms, border-color 200ms;
+}
+.law.park .park-drop[data-done] { border-color: #b7dfc3; background: #f0f9f3; }
+.law.park .park-drop-text { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ss-text); line-height: 1.3; }
+.law.park .park-drop-text--done { color: #15803d; font-weight: 600; }
+.law.park .park-submit { height: 42px; padding: 0 20px; font-size: 15px; font-weight: 700; transition: background-color 250ms; }
+.law.park .park-submit[data-done] { background: #15803d; }
+.law.park .park-autosave { font-size: 13px; color: var(--ss-text); }
+
+/* Chips */
+.law.park .park-chip {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; line-height: 1.3;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 250ms, transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+.law.park .park-chip[data-on] { opacity: 1; transform: none; }
+.law.park .park-chip--bad { background: #fdeaea; color: #dc2626; margin-left: auto; }
+.law.park .park-chip--good { background: #e8f6ec; color: #15803d; }
+.law.park .park-textarea--short { height: 64px; }

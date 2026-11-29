@@ -1,0 +1,39 @@
+.law.tes { --ss-control: 40px; }
+
+.tes .tes-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; height: 30px; }
+.tes .tes-title { font-size: 20px; font-weight: 700; color: var(--ss-text-strong); }
+
+.tes .tes-field .ss-field__label { font-size: 13px; font-weight: 600; }
+.tes .tes-field .ss-field__box { font-size: 15px; }
+.tes .tes-group { display: grid; gap: 6px; margin-bottom: 16px; }
+.tes .tes-anchor { position: relative; }
+
+/* The message lane is there from the start, so the error never moves the form */
+.tes .tes-lane { height: 18px; display: flex; align-items: center; }
+.tes .tes-msg { font-size: 13px; line-height: 1.3; color: var(--ss-text); }
+.tes .tes-msg--error { color: var(--ss-danger-text, #b91c1c); font-weight: 600; }
+
+.tes .tes-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+.tes .tes-actions { display: flex; }
+
+/* The suggestions open under the From field, over the hint and the next field */
+.tes .tes-pop { left: 0; right: 0; top: 72px; padding: 6px; }
+.tes .tes-pop .ss-menu__item { height: 40px; }
+.tes .tes-opt { display: flex; align-items: center; gap: 10px; width: 100%; font-size: 15px; }
+.tes .tes-opt__icon { color: var(--ss-text); flex: none; }
+.tes .tes-opt__name { color: var(--ss-text-strong); font-weight: 600; }
+.tes .tes-opt__code {
+  margin-left: auto; font-size: 13px; font-weight: 700; color: var(--ss-text);
+  padding: 3px 8px; border-radius: 6px; background: var(--ss-well, #f1f2f5);
+}
+
+/* The annotation chip on the title row */
+.tes .tes-chip {
+  font-size: 15px; font-weight: 700; padding: 6px 13px; border-radius: 999px;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 250ms, transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+.tes .tes-chip[data-on] { opacity: 1; transform: none; }
+.tes .tes-chip--bad { background: #fdeaea; color: #dc2626; }
+.tes .tes-chip--good { background: #e8f6ec; color: #15803d; }

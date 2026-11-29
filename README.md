@@ -25,6 +25,27 @@ In order of priority:
 All page text is written for the first group: short sentences, everyday words, no design
 jargon without an explanation.
 
+## Videos
+
+Each law page opens with a short looping video (about 15 seconds, no sound): the
+problem, then the fix, with one plain-words caption each. The files are plain
+`.mp4` + poster `.jpg` in `assets/video/`, so the site itself stays dependency-free.
+They also work as-is for social posts (1080 × 1080).
+
+The videos are made in `video-src/` with the Stageshow React kit by Benji Taylor
+(MIT, see `video-src/LICENSE-stageshow`) and recorded frame by frame:
+
+```bash
+cd video-src
+npm install
+npm run dev                                  # preview server on :5199
+node render.mjs                              # all laws → ../assets/video/
+node render.mjs fitts-law                    # or just one
+cd .. && python3 video-src/add-to-pages.py   # add/refresh the video block on each page
+```
+
+`render.mjs` needs Google Chrome and `ffmpeg`. Nothing in `video-src/` is loaded by the website.
+
 ## Running it
 
 It's a fully static site with zero dependencies and no build step:

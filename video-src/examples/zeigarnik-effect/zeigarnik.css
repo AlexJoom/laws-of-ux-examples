@@ -1,0 +1,42 @@
+.zg .zg-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.zg .zg-who { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.zg .zg-name { font-size: 18px; font-weight: 700; color: var(--ss-text-strong); line-height: 1.3; }
+.zg .zg-role { font-size: 14px; color: var(--ss-text); line-height: 1.3; }
+
+.zg .zg-grid { display: grid; grid-template-columns: 1fr 236px; gap: 20px; align-items: start; }
+
+.zg .zg-fields { display: grid; }
+.zg .zg-field {
+  display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--ss-line);
+}
+.zg .zg-field:first-child { padding-top: 4px; }
+.zg .zg-field__k { font-size: 14px; color: var(--ss-text); }
+.zg .zg-field__v { font-size: 14px; font-weight: 600; color: var(--ss-text-strong); transition: color 200ms; }
+.zg .zg-field__v[data-empty] { color: var(--ss-text); font-weight: 400; }
+
+.zg .zg-card {
+  display: grid; gap: 6px; justify-items: start; padding: 16px;
+  border-radius: 12px; background: var(--ss-canvas, #f5f6fa);
+}
+.zg .zg-card__t { font-size: 14px; font-weight: 700; color: var(--ss-text-strong); }
+.zg .zg-line { font-size: 14px; color: var(--ss-text-strong); }
+.zg .zg-line--soft { color: var(--ss-text); margin-bottom: 8px; }
+.zg .zg-btn { --ss-button-height: 40px; font-size: 14px; width: 100%; justify-self: stretch; }
+
+.zg .zg-pct { font-size: 28px; font-weight: 800; color: var(--ss-text-strong); line-height: 1.2; }
+.zg .zg-meter { width: 100%; height: 8px; margin-bottom: 8px; }
+.zg .zg-list { display: grid; gap: 7px; margin-bottom: 10px; }
+.zg .zg-item { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.3; color: var(--ss-text-strong); transition: color 200ms; }
+.zg .zg-item[data-on] { color: var(--ss-text); }
+.zg .zg-item .ss-check { flex: none; }
+
+/* Annotation chip on the header row */
+.zg .zg-chip {
+  font-size: 15px; font-weight: 700; padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 250ms, transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+.zg .zg-chip[data-on] { opacity: 1; transform: none; }
+.zg .zg-chip--bad { background: #fdeaea; color: #dc2626; }

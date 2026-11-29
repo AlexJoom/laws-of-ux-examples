@@ -1,0 +1,57 @@
+/* The phone runs off the top, pinned a gutter from the bottom, so the
+   bottom bar (the story) stays whole. Screen units below are iPhone points. */
+.spe .spe-phone { position: absolute; left: 40px; bottom: 40px; }
+
+.spe .spe-app { position: absolute; inset: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.spe .spe-top { padding: 12px 20px 0; display: grid; gap: 12px; }
+.spe .spe-brand { font-size: 28px; font-weight: 800; color: var(--ss-text-strong); }
+.spe .spe-promo { height: 150px; border-radius: 18px; background: var(--ss-ink-5, #eef0f4); margin-top: 8px; }
+
+.spe .spe-body { position: absolute; left: 0; right: 0; top: 495px; bottom: 116px; padding: 0 12px; }
+.spe .spe-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 44px; padding: 0 8px; margin-bottom: 6px; }
+.spe .spe-h { font-size: 22px; font-weight: 800; color: var(--ss-text-strong); white-space: nowrap; }
+
+.spe .spe-pages { position: relative; display: grid; }
+.spe .spe-page {
+  grid-area: 1 / 1; display: grid; gap: 2px; align-content: start;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 200ms ease, transform 300ms cubic-bezier(0.3, 0.75, 0.1, 1);
+  will-change: transform;
+}
+.spe .spe-page[data-on] { opacity: 1; transform: none; }
+
+.spe .spe-dish { --ss-row-title: 18px; --ss-row-line: 24px; }
+.spe .spe-dish__name { font-weight: 650; color: var(--ss-text-strong); }
+.spe .spe-thumb {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  color: #c2410c; background: #fff1e6; flex: none;
+}
+.spe .spe-thumb--plain { background: var(--ss-ink-5, #eef0f4); }
+.spe .spe-price { font-size: 17px; font-weight: 600; color: var(--ss-text-strong); }
+.spe .spe-star { font-size: 15px; font-weight: 600; color: #c2410c; }
+.spe .spe-checkout { display: flex; padding: 14px 12px 0; }
+.spe .spe-checkout .ss-button { width: 100%; height: 50px; font-size: 18px; border-radius: 14px; justify-content: center; }
+
+/* The bottom bar: five equal spots, the active one in the accent */
+.spe .spe-tabs {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 116px;
+  display: grid; grid-template-columns: repeat(5, 1fr); padding: 30px 12px 30px;
+  background: var(--ss-surface); box-shadow: 0 -1px 0 var(--ss-line);
+}
+.spe .spe-tab { display: grid; justify-items: center; align-content: start; gap: 4px; color: var(--ss-text); transition: color 150ms ease; }
+.spe .spe-tab[data-on] { color: var(--ss-accent); }
+.spe .spe-tab__icon { position: relative; display: grid; }
+.spe .spe-tab__label { font-size: 15px; font-weight: 650; }
+.spe .spe-badge {
+  position: absolute; top: -6px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box;
+  border-radius: 10px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800;
+  display: grid; place-items: center; box-shadow: 0 0 0 2px var(--ss-surface);
+}
+
+/* The annotation chip floats just above the right end of the bottom bar */
+.spe .spe-chipslot { position: absolute; right: 16px; bottom: 128px; z-index: 2; }
+.spe .spe-chipslot { will-change: transform; opacity: 0; transform: translateY(-4px); transition: opacity 250ms, transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1); }
+.spe .spe-chipslot[data-on] { opacity: 1; transform: none; }
+.spe .spe-chip { display: inline-block; font-size: 18px; font-weight: 750; padding: 8px 14px; box-shadow: 0 0 0 2px #fff, 0 6px 16px rgba(20, 24, 40, 0.14); border-radius: 999px; white-space: nowrap; }
+.spe .spe-chip--bad { background: #fdeaea; color: #dc2626; }
+.spe .spe-chip--good { background: #e8f6ec; color: #15803d; }

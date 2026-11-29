@@ -1,0 +1,38 @@
+.vr .vr-title { font-size: 20px; font-weight: 700; color: var(--ss-text-strong); margin-bottom: 18px; line-height: 1.3; }
+
+.vr .vr-grid { position: relative; display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
+.vr .vr-col { display: grid; gap: 10px; }
+.vr .vr-btn { --ss-button-height: 42px; --ss-button-pad: 16px; --ss-button-icon: 18px; font-size: 15px; width: 100%; }
+.vr .vr-btn--danger { color: #dc2626; box-shadow: inset 0 0 0 1.5px #dc2626; font-weight: 600; width: auto; }
+
+.vr .vr-side { display: grid; gap: 14px; justify-items: start; }
+.vr .vr-plan {
+  width: 100%; box-sizing: border-box; display: grid; gap: 4px; padding: 16px;
+  border-radius: 12px; background: var(--ss-canvas, #f5f6fa);
+}
+.vr .vr-plan__k { font-size: 13px; color: var(--ss-text); }
+.vr .vr-plan__name { font-size: 18px; font-weight: 700; color: var(--ss-text-strong); line-height: 1.3; }
+.vr .vr-plan__price { font-size: 15px; color: var(--ss-text-strong); }
+.vr .vr-plan__bars { display: grid; gap: 8px; margin-top: 10px; }
+
+/* The danger zone: apart from the rest, outlined in red */
+.vr .vr-danger {
+  margin-top: 16px; padding: 12px 16px 14px; border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px #f3b4b4; background: #fff7f7; display: grid; gap: 8px;
+}
+.vr .vr-danger__k { font-size: 13px; font-weight: 700; color: #b91c1c; }
+.vr .vr-danger__row { display: flex; align-items: center; gap: 14px; }
+.vr .vr-danger__d { font-size: 13px; line-height: 1.35; color: var(--ss-text); }
+
+/* Annotation chips */
+.vr .vr-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 15px; font-weight: 700; padding: 7px 13px; border-radius: 999px;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 250ms, transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+.vr .vr-chip[data-on] { opacity: 1; transform: none; }
+.vr .vr-chip--bad { background: #fdeaea; color: #dc2626; }
+.vr .vr-chip--good { background: #e8f6ec; color: #15803d; }
+.vr .vr-chip--row5 { position: absolute; left: 270px; top: 212px; }

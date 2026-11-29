@@ -1,0 +1,81 @@
+/* The phone sits left of center so the tap counter has room on its right.
+   Before: pinned from the top (the tiny link is in the top corner).
+   After: pinned from the bottom (where the thumb rests). */
+.fit .fit-phone { position: absolute; left: 160px; }
+.fit .fit-phone--top { top: 40px; }
+.fit .fit-phone--bottom { bottom: -26px; }
+
+/* The cart, laid out in screen points */
+.fit .fit-app {
+  position: absolute; inset: 0; padding: 66px 20px 0; background: #fff;
+  display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.fit .fit-head { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+.fit .fit-title { font-size: 26px; font-weight: 800; color: var(--ss-text-strong); letter-spacing: -.01em; }
+.fit .fit-tiny-buy {
+  font-size: 12px; font-weight: 600; color: var(--ss-accent); padding: 2px 3px; border-radius: 4px;
+  transition: background-color 150ms;
+}
+.fit .fit-tiny-buy[data-hit] { background: #e4e3fb; }
+
+.fit .fit-item { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--ss-line); }
+.fit .fit-art {
+  width: 72px; height: 72px; flex: none; border-radius: 14px; background: #f1f2f6;
+  display: grid; place-items: center; font-size: 38px; line-height: 1;
+}
+.fit .fit-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.fit .fit-name { font-size: 17px; font-weight: 700; color: var(--ss-text-strong); line-height: 1.3; }
+.fit .fit-meta { font-size: 15px; color: var(--ss-text); line-height: 1.3; }
+.fit .fit-links { font-size: 11px; color: var(--ss-text); margin-top: 6px; white-space: nowrap; }
+
+.fit .fit-qty { display: flex; align-items: center; flex: none; }
+.fit .fit-qty span { display: grid; place-items: center; border: 1px solid #c9ccd6; color: var(--ss-text-strong); }
+.fit .fit-qty b { color: var(--ss-text-strong); text-align: center; }
+.fit .fit-qty--tiny { gap: 4px; margin-top: 4px; }
+.fit .fit-qty--tiny span { width: 16px; height: 16px; border-radius: 3px; font-size: 11px; }
+.fit .fit-qty--tiny b { font-size: 12px; width: 14px; }
+.fit .fit-qty--big { gap: 6px; margin-top: 10px; }
+.fit .fit-qty--big span { width: 44px; height: 44px; border-radius: 22px; font-size: 22px; background: #f6f7fa; border-color: #dfe1e8; }
+.fit .fit-qty--big b { font-size: 17px; width: 30px; }
+
+.fit .fit-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; color: var(--ss-text-strong); padding: 18px 0 6px; }
+.fit .fit-note { font-size: 14px; color: var(--ss-text); }
+
+.fit .fit-recs { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; }
+.fit .fit-recs__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fit .fit-rec { display: flex; flex-direction: column; gap: 8px; }
+.fit .fit-rec__art { height: 96px; border-radius: 14px; background: #f1f2f6; }
+
+/* After */
+.fit .fit-coupon {
+  margin-top: 16px; height: 50px; border: 1px solid var(--ss-line); border-radius: 12px;
+  display: flex; align-items: center; padding: 0 16px; font-size: 16px; font-weight: 600; color: var(--ss-text-strong);
+}
+.fit .fit-remove { margin-top: 16px; font-size: 14px; color: var(--ss-text); text-align: center; }
+.fit .fit-dock {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 20px 58px;
+  background: #fff; border-top: 1px solid var(--ss-line);
+}
+.fit .fit-total--dock { padding: 0 0 12px; }
+.fit .fit-big-buy.ss-button { width: 100%; height: 56px; font-size: 17px; border-radius: 14px; }
+
+/* The tap counter, beside the phone at the height of what is tapped */
+.fit .fit-chip {
+  position: absolute; left: 496px;
+  font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  display: inline-flex; gap: 4px; align-items: baseline;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 250ms, transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+.fit .fit-chip[data-on] { opacity: 1; transform: none; }
+.fit .fit-chip--top { top: 98px; }
+.fit .fit-chip--bottom { top: 404px; }
+.fit .fit-chip--bad { background: #fdeaea; color: #dc2626; }
+.fit .fit-chip--good { background: #e8f6ec; color: #15803d; }
+
+/* After: the delivery card above the items is filler; the top crop runs through it */
+.fit .fit-ship {
+  margin-top: 12px; height: 150px; box-sizing: border-box; border-radius: 14px; background: #f6f7fa;
+  padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: none;
+}

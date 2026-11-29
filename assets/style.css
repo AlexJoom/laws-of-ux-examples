@@ -561,3 +561,23 @@ a { color: var(--accent); }
   .law-intro { padding-top: 2rem; }
   .toggle { top: 3.75rem; }
 }
+
+/* --------------------------------------------------------------------------
+   Law video: a 15-second before/after summary above the interactive demo
+   -------------------------------------------------------------------------- */
+
+.law-film { margin: .5rem auto 2rem; max-width: 34rem; }
+.law-film .law-film-box {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--bg);
+  aspect-ratio: 1 / 1;
+}
+.law-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.law-film .law-film-toggle {
+  position: absolute; right: .6rem; bottom: .6rem;
+  font: inherit; font-size: .8rem; font-weight: 600;
+  background: rgba(28, 33, 48, .78); color: #fff; border: 0; border-radius: 999px;
+  padding: .35rem .8rem; cursor: pointer;
+}
+.law-film .law-film-toggle:hover { background: rgba(28, 33, 48, .92); }
+.law-film figcaption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: .6rem; }

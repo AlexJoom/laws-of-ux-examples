@@ -69,3 +69,26 @@ if (document.querySelector('.law-group')) {
   if (fill) fill.style.width = `${(done / total) * 100}%`;
   if (count) count.textContent = `${done} of ${total} laws learned`;
 }
+
+// --- Law video: plays only while on screen, with a Pause button; under
+// "reduce motion" it shows only the poster until the reader presses Play ---
+
+document.querySelectorAll('.law-film').forEach((fig) => {
+  const video = fig.querySelector('video');
+  const btn = fig.querySelector('.law-film-toggle');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userPaused = reduce;
+  const render = () => { btn.textContent = video.paused ? '▶ Play' : '❚❚ Pause'; };
+  const play = () => { const p = video.play(); if (p) p.catch(() => {}); };
+  btn.addEventListener('click', () => {
+    if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
+  });
+  video.addEventListener('play', render);
+  video.addEventListener('pause', render);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !userPaused) play(); else video.pause();
+    }, { threshold: 0.4 }).observe(video);
+  } else if (!userPaused) play();
+  render();
+});
