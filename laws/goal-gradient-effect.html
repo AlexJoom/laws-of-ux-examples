@@ -18,16 +18,20 @@
   <link rel="stylesheet" href="../assets/style.css">
   <style>
     /* Demo-specific styles (scoped with .goal- prefix) */
-    .goal-wrap { max-width: 30rem; }
+    /* Rewards and checkout side by side on wide screens, stacked on phones */
+    .goal-wrap {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      gap: 1.2rem; align-items: start;
+    }
     .goal-card {
       border: 1px solid var(--border); border-radius: 10px;
-      padding: 1rem 1.1rem; margin-bottom: 1.2rem;
+      padding: 1rem 1.1rem;
     }
     .goal-card h4 { font-size: .95rem; margin-bottom: .4rem; }
     .goal-plain { color: var(--muted); font-size: .9rem; margin: 0; }
 
     /* Stamp card (after) */
-    .goal-stamps { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; margin: .7rem 0 .5rem; }
+    .goal-stamps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem .5rem; margin: .7rem 0 .5rem; }
     .goal-stamp {
       aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--border);
       display: flex; align-items: center; justify-content: center;

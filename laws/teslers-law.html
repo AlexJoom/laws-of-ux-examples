@@ -31,13 +31,15 @@
 
     /* ---------- AFTER: system carries the complexity ---------- */
     .tes-autocomplete { position: relative; }
+    /* Shown open in the page flow, so it never covers the fields below it */
     .tes-suggest {
-      position: absolute; top: 100%; left: 0; right: 0; z-index: 5;
       background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
       box-shadow: var(--shadow); margin-top: .25rem; overflow: hidden; font-size: .85rem;
     }
-    .tes-suggest div { padding: .45rem .75rem; display: flex; justify-content: space-between; gap: .6rem; }
-    .tes-suggest div .code { color: var(--muted); font-size: .75rem; }
+    .tes-suggest[hidden] { display: none; }
+    .tes-suggest div { padding: .45rem .75rem; display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; cursor: pointer; }
+    .tes-suggest div:hover { background: var(--accent-soft); }
+    .tes-suggest div .code { color: var(--muted); font-size: .75rem; white-space: nowrap; }
     .tes-suggest div.sel { background: var(--accent-soft); }
     .tes-good-detected { font-size: .78rem; color: var(--ok); }
     .tes-flag { margin-right: .3rem; }
@@ -159,8 +161,8 @@
               <input id="tes-a-from" type="text" value="ath" aria-label="Origin city or airport"
                      aria-describedby="tes-a-from-suggest" autocomplete="off">
               <div class="tes-suggest" id="tes-a-from-suggest" role="listbox" aria-label="Suggestions">
-                <div class="sel" role="option" aria-selected="true">✈️ Athens, Greece <span class="code">ATH — Eleftherios Venizelos</span></div>
-                <div role="option" aria-selected="false">✈️ Athens, GA, USA <span class="code">AHN</span></div>
+                <div class="sel" role="option" aria-selected="true" data-value="Athens, Greece (ATH)">✈️ Athens, Greece <span class="code">ATH</span></div>
+                <div role="option" aria-selected="false" data-value="Athens, GA, USA (AHN)">✈️ Athens, GA, USA <span class="code">AHN</span></div>
               </div>
             </div>
             <div class="field">
@@ -255,5 +257,17 @@
 </footer>
 
 <script src="../assets/app.js"></script>
+<script>
+  // City autocomplete: pick a suggestion and the system fills in the airport code
+  const tesInput = document.getElementById('tes-a-from');
+  const tesList = document.getElementById('tes-a-from-suggest');
+  tesList.addEventListener('click', (e) => {
+    const opt = e.target.closest('[data-value]');
+    if (!opt) return;
+    tesInput.value = opt.dataset.value;
+    tesList.hidden = true;
+  });
+  tesInput.addEventListener('input', () => { tesList.hidden = false; });
+</script>
 </body>
 </html>

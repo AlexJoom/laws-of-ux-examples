@@ -63,7 +63,7 @@
     .fit-links-tiny a.fit-del { color: var(--danger); }
 
     /* --- AFTER: generous targets --- */
-    .fit-step-big { display: flex; align-items: center; gap: .4rem; }
+    .fit-step-big { display: flex; align-items: center; gap: .4rem; margin-top: .45rem; }
     .fit-step-big button {
       width: 44px; height: 44px; font-size: 1.1rem; padding: 0;
       border: 1px solid var(--border); background: var(--surface); border-radius: 10px;
@@ -203,9 +203,9 @@
               <div class="fit-meta">
                 <h5>Stride Runner V2</h5>
                 <div class="fit-price">$89.00 · Size 42</div>
-              </div>
-              <div class="fit-step-big">
-                <button aria-label="Decrease quantity">−</button><span>1</span><button aria-label="Increase quantity">+</button>
+                <div class="fit-step-big">
+                  <button aria-label="Decrease quantity">−</button><span>1</span><button aria-label="Increase quantity">+</button>
+                </div>
               </div>
             </div>
             <div class="fit-item">
@@ -213,9 +213,9 @@
               <div class="fit-meta">
                 <h5>Crew socks 3-pack</h5>
                 <div class="fit-price">$14.00 · One size</div>
-              </div>
-              <div class="fit-step-big">
-                <button aria-label="Decrease quantity">−</button><span>1</span><button aria-label="Increase quantity">+</button>
+                <div class="fit-step-big">
+                  <button aria-label="Decrease quantity">−</button><span>1</span><button aria-label="Increase quantity">+</button>
+                </div>
               </div>
             </div>
             <div class="fit-coupon-row">
@@ -299,7 +299,7 @@
     phone.addEventListener('pointerdown', mark);
     buy.addEventListener('click', () => {
       const elapsed = start === null ? 0 : Math.round(performance.now() - start);
-      confirm.textContent = '✓ Added in ' + elapsed + ' ms';
+      confirm.textContent = '✓ Purchase tapped in ' + elapsed + ' ms';
       start = null; // re-arm for the next attempt
     });
   }

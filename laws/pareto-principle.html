@@ -44,24 +44,23 @@
     /* AFTER: focused toolbar + open dropdown mock */
     .par-toolbar-lean { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; position: relative; }
     .par-toolbar-lean .btn-primary { padding: .55rem 1.3rem; }
-    .par-more-wrap { position: relative; }
     .par-menu {
-      position: absolute; top: calc(100% + .4rem); left: 0; z-index: 5;
-      min-width: 15rem;
+      margin-top: .6rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .2rem .8rem;
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 10px; box-shadow: var(--shadow);
-      padding: .4rem; font-size: .84rem;
+      padding: .5rem; font-size: .84rem;
     }
+    .par-menu[hidden] { display: none; }
     .par-menu .par-menu-group {
       font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
       color: var(--muted); padding: .45rem .6rem .15rem;
     }
     .par-menu a {
-      display: block; padding: .32rem .6rem; border-radius: 6px;
+      display: block; padding: .3rem .6rem; border-radius: 6px;
       color: var(--ink); text-decoration: none;
     }
     .par-menu a:hover { background: var(--accent-soft); }
-    .par-menu-spacer { height: 13rem; }
     .par-usage-note {
       margin-top: 1rem; font-size: .78rem; color: var(--muted);
       background: var(--accent-soft); border-radius: 8px; padding: .5rem .8rem;
@@ -77,6 +76,7 @@
     .par-recent .par-status { font-size: .72rem; font-weight: 600; border-radius: 999px; padding: .05rem .55rem; }
     .par-recent .par-paid { background: var(--ok-soft); color: var(--ok); }
     .par-recent .par-due { background: var(--warn-soft); color: var(--warn); }
+    .par-recent .par-overdue { background: var(--danger-soft); color: var(--danger); }
   </style>
 </head>
 <body>
@@ -131,7 +131,7 @@
           <button><span class="par-ico">📊</span>Export CSV</button>
           <button><span class="par-ico">⬆️</span>Import</button>
           <button><span class="par-ico">🗃️</span>Archive</button>
-          <button><span class="par-ico">🔀</span>Merge</button>
+          <button><span class="par-ico">💰</span>Record payment</button>
           <button><span class="par-ico">✂️</span>Split</button>
           <button><span class="par-ico">📐</span>Templates</button>
           <button><span class="par-ico">🔁</span>Recurring</button>
@@ -154,7 +154,7 @@
           <h4>Recent invoices</h4>
           <div class="par-row"><span>INV-1042 · Kestrel &amp; Co.</span><span>$1,850.00 <span class="par-status par-due">Due</span></span></div>
           <div class="par-row"><span>INV-1041 · Bluenote Café</span><span>$420.00 <span class="par-status par-paid">Paid</span></span></div>
-          <div class="par-row"><span>INV-1040 · Harbor Yoga</span><span>$960.00 <span class="par-status par-due">Overdue</span></span></div>
+          <div class="par-row"><span>INV-1040 · Harbor Yoga</span><span>$960.00 <span class="par-status par-overdue">Overdue</span></span></div>
         </div>
       </div>
     </div>
@@ -166,7 +166,7 @@
       <strong>What changed?</strong>
       Identical capabilities — reweighted by real usage. The one action almost every session needs is the single
       prominent button; the next two are secondary; the remaining 21 live one click away under “More”. The 20% of
-      features that do 80% of the work now own the screen. (The menu is shown open here so you can see nothing was lost.)
+      features that do 80% of the work now own the screen. (The menu starts open so you can see nothing was lost — click “More” to close it.)
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -182,9 +182,10 @@
           <button class="btn btn-primary">🧾 New invoice</button>
           <button class="btn">💰 Record payment</button>
           <button class="btn">⏰ Send reminder</button>
-          <div class="par-more-wrap">
-            <button class="btn btn-ghost" aria-expanded="true">More ▾</button>
-            <div class="par-menu" role="menu" aria-label="More actions">
+          <button class="btn btn-ghost par-more-btn" aria-expanded="true" aria-controls="par-menu">More (21) ▴</button>
+        </div>
+        <div class="par-menu" id="par-menu" role="menu" aria-label="More actions">
+            <div>
               <div class="par-menu-group">Documents</div>
               <a href="#" onclick="return false;">Duplicate</a>
               <a href="#" onclick="return false;">Templates</a>
@@ -192,18 +193,23 @@
               <a href="#" onclick="return false;">Estimates</a>
               <a href="#" onclick="return false;">Credit notes</a>
               <a href="#" onclick="return false;">Purchase orders</a>
+            </div>
+            <div>
               <div class="par-menu-group">Data</div>
               <a href="#" onclick="return false;">Export PDF</a>
               <a href="#" onclick="return false;">Export CSV</a>
               <a href="#" onclick="return false;">Import</a>
               <a href="#" onclick="return false;">Reports</a>
               <a href="#" onclick="return false;">Backup</a>
+            </div>
+            <div>
               <div class="par-menu-group">Organize</div>
               <a href="#" onclick="return false;">Archive</a>
-              <a href="#" onclick="return false;">Merge</a>
               <a href="#" onclick="return false;">Split</a>
               <a href="#" onclick="return false;">Labels</a>
               <a href="#" onclick="return false;">Trash</a>
+            </div>
+            <div>
               <div class="par-menu-group">Settings</div>
               <a href="#" onclick="return false;">Tax settings</a>
               <a href="#" onclick="return false;">Currencies</a>
@@ -212,15 +218,13 @@
               <a href="#" onclick="return false;">API keys</a>
               <a href="#" onclick="return false;">Webhooks</a>
             </div>
-          </div>
         </div>
-        <div class="par-menu-spacer" aria-hidden="true"></div>
         <div class="par-usage-note">📊 Based on usage analytics: these 3 actions cover 90% of daily sessions.</div>
         <div class="par-recent">
           <h4>Recent invoices</h4>
           <div class="par-row"><span>INV-1042 · Kestrel &amp; Co.</span><span>$1,850.00 <span class="par-status par-due">Due</span></span></div>
           <div class="par-row"><span>INV-1041 · Bluenote Café</span><span>$420.00 <span class="par-status par-paid">Paid</span></span></div>
-          <div class="par-row"><span>INV-1040 · Harbor Yoga</span><span>$960.00 <span class="par-status par-due">Overdue</span></span></div>
+          <div class="par-row"><span>INV-1040 · Harbor Yoga</span><span>$960.00 <span class="par-status par-overdue">Overdue</span></span></div>
         </div>
       </div>
     </div>
@@ -280,5 +284,16 @@
 </footer>
 
 <script src="../assets/app.js"></script>
+<script>
+  // "More" opens and closes the long-tail menu
+  const parBtn = document.querySelector('.par-more-btn');
+  const parMenu = document.getElementById('par-menu');
+  parBtn.addEventListener('click', () => {
+    const open = parMenu.hidden;
+    parMenu.hidden = !open;
+    parBtn.setAttribute('aria-expanded', String(open));
+    parBtn.textContent = open ? 'More (21) ▴' : 'More (21) ▾';
+  });
+</script>
 </body>
 </html>

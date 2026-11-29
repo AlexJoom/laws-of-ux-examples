@@ -76,7 +76,12 @@
     .jak-good-title { font-size: 1.25rem; margin-bottom: .15rem; }
     .jak-good-price { font-size: 1.3rem; font-weight: 700; margin: .6rem 0 .2rem; }
     .jak-good-stock { font-size: .8rem; color: var(--ok); margin-bottom: .9rem; }
-    @media (max-width: 600px) { .jak-good-search { max-width: none; } }
+    .jak-good-search { min-width: 0; }
+    /* Phones: logo and cart on top, search full-width below (the usual mobile store header) */
+    @media (max-width: 600px) {
+      .jak-good-header { flex-wrap: wrap; gap: .7rem; }
+      .jak-good-search { order: 3; flex-basis: 100%; max-width: none; }
+    }
   </style>
 </head>
 <body>
