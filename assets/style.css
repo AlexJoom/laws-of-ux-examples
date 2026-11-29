@@ -292,6 +292,16 @@ a { color: var(--accent); }
 
 .law-intro .takeaway { max-width: 68ch; }
 
+/* One everyday-words sentence under the official definition */
+.law-intro .plain-words {
+  max-width: 62ch;
+  font-size: 1rem;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: .6rem .9rem;
+  margin: 0 0 1rem;
+}
+
 .law-intro .source-link { font-size: .85rem; margin: -.4rem 0 1.1rem; padding-left: calc(1rem + 3px); }
 
 /* Before / After toggle */

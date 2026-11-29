@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Doherty Threshold — Before &amp; After</title>
-  <meta name="description" content="A live search demo with the same slow backend — 3 seconds of silence vs. instant feedback. Why responding within 400 ms keeps users engaged and in flow.">
+  <meta name="description" content="A live search demo with the same slow search — 3 seconds of silence vs. a screen that reacts at once. Why a reply in under half a second keeps people engaged.">
   <link rel="canonical" href="https://laws-of-ux-examples.pagepost.app/laws/doherty-threshold.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Laws of UX · Examples">
   <meta property="og:title" content="Doherty Threshold — Before & After">
-  <meta property="og:description" content="A live search demo with the same slow backend — 3 seconds of silence vs. instant feedback. Why responding within 400 ms keeps users engaged and in flow.">
+  <meta property="og:description" content="A live search demo with the same slow search — 3 seconds of silence vs. a screen that reacts at once. Why a reply in under half a second keeps people engaged.">
   <meta property="og:url" content="https://laws-of-ux-examples.pagepost.app/laws/doherty-threshold.html">
   <meta property="og:image" content="https://laws-of-ux-examples.pagepost.app/assets/og/doherty-threshold.png">
   <meta property="og:image:width" content="1200">
@@ -45,8 +45,8 @@
     <h1>Doherty Threshold</h1>
     <p class="definition">Productivity soars when a computer and its users interact at a pace (&lt;400&nbsp;ms) that ensures neither has to wait on the other.</p>
     <p class="source-link"><a href="https://lawsofux.com/doherty-threshold/">Read the original on lawsofux.com &rarr;</a></p>
-    <p class="takeaway"><strong>The scenario:</strong> searching a company knowledge base. Both versions below are <em>live —
-      try them</em>. The backend is equally “slow” in both; only the way the interface handles the wait differs.</p>
+    <p class="plain-words"><strong>In plain words:</strong> People stay focused when a screen reacts almost at once, in under half a second. Think of a shop assistant who says “one moment, I'll check” instead of walking off in silence.</p>
+    <p class="takeaway"><strong>The scenario:</strong> searching a company help center. Both versions below <em>work — try them</em>. The system behind the screen takes the same time to find results in both. Only the way the screen handles the wait is different.</p>
   </section>
 
   <div class="toggle" role="group" aria-label="Toggle before and after example">
@@ -58,8 +58,7 @@
   <section class="panel panel-before">
     <div class="callout bad">
       <strong>What's wrong here?</strong>
-      Press <em>Search</em> and… nothing. No spinner, no state change, no acknowledgment for three full seconds.
-      Users double-click, assume it's broken, or switch tabs. Try it.
+      Press <em>Search</em> and… nothing. No loading sign, no change, no sign the click worked, for three full seconds. People click again, think it is broken, or go do something else. Try it.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -82,8 +81,7 @@
   <section class="panel panel-after" hidden>
     <div class="callout good">
       <strong>What changed?</strong>
-      The interface responds within 100&nbsp;ms of every action: the button acknowledges the click, skeleton rows appear
-      instantly, and results stream in as they're ready. The backend didn't get faster — the <em>feedback</em> did. Try it.
+      The screen now reacts within a tenth of a second (100&nbsp;ms) of every click. The button shows it was pressed, grey placeholder rows appear at once, and results fill in as they arrive. The search itself did not get faster — the <em>reply to the user</em> did. Try it.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -107,18 +105,16 @@
     <div class="box">
       <h2>🔍 What changed</h2>
       <ul>
-        <li>Every click is acknowledged in under 400&nbsp;ms — button state, status text, skeleton placeholders.</li>
-        <li>Perceived performance improved without touching the backend: results stream in instead of arriving all at once.</li>
-        <li>Skeleton rows set the expectation of <em>what</em> is coming and <em>that</em> it's coming.</li>
-        <li>No dead time where the user wonders whether the system heard them.</li>
+        <li>Every click gets a visible reaction in under half a second (400&nbsp;ms): the button changes, a status message appears, and grey placeholder rows show up.</li>
+        <li>The wait feels shorter, yet nobody changed the system behind the screen. Results appear one by one instead of all at once at the end.</li>
+        <li>The placeholder rows tell people <em>what</em> is coming and <em>that</em> it is coming.</li>
+        <li>There is no silent moment where people wonder if the system heard them.</li>
       </ul>
     </div>
     <div class="box">
       <h2>💼 Explaining it to stakeholders</h2>
       <p class="pitch">
-        “Users don't abandon slow systems — they abandon <em>silent</em> ones. Keeping every response under 400&nbsp;ms,
-        even if it's just ‘working on it…’, keeps people engaged and in flow. This is often a one-sprint UI fix,
-        not a six-month infrastructure project.”
+        “People don't give up on slow systems. They give up on <em>silent</em> ones. If the screen answers every action in under half a second, even with just ‘working on it…’, people stay focused and keep going. This is often a small screen change done in a couple of weeks, not a six-month project to rebuild our servers.”
       </p>
     </div>
   </section>

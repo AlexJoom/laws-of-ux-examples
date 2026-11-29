@@ -106,9 +106,8 @@
     <h1>Fitts's Law</h1>
     <p class="definition">The time to acquire a target is a function of the distance to and size of the target.</p>
     <p class="source-link"><a href="https://lawsofux.com/fittss-law/">Read the original on lawsofux.com &rarr;</a></p>
-    <p class="takeaway"><strong>The scenario:</strong> a mobile checkout screen for a sneaker store. Both versions are
-      <em>live — try tapping the purchase action</em> and feel how long it takes your pointer (or thumb) to land on it.
-      Same screen, same actions; only size and placement of the targets differ.</p>
+    <p class="plain-words"><strong>In plain words:</strong> The bigger a button is and the closer it is to your hand, the faster and more surely people hit it. A large light switch by the door is easy; a tiny one behind the sofa is not.</p>
+    <p class="takeaway"><strong>The scenario:</strong> the shopping cart of a sneaker store, on a phone. Both versions <em>work — try pressing the purchase button</em>. Notice how long your mouse (or thumb) takes to reach it. Same screen, same actions. Only the size and position of the buttons differ.</p>
   </section>
 
   <div class="toggle" role="group" aria-label="Toggle before and after example">
@@ -120,9 +119,7 @@
   <section class="panel panel-before">
     <div class="callout bad">
       <strong>What's wrong here?</strong>
-      The most important action — “Complete purchase” — is an 11px text link tucked in the top-right corner,
-      the farthest point from a thumb. The quantity steppers are 14px squares, and “delete” sits one millimeter
-      from “apply coupon”: one shaky tap empties the cart instead of saving money.
+      The most important button, “Complete purchase”, is tiny text (11px) in the top-right corner. That is the hardest spot for a thumb to reach. The quantity buttons are very small (14px). “Delete item” sits right next to “apply coupon”, so one shaky tap empties the cart instead of saving money.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -182,9 +179,7 @@
   <section class="panel panel-after" hidden>
     <div class="callout good">
       <strong>What changed?</strong>
-      The purchase action is now a full-width, 48px-tall button pinned to the bottom of the screen — the natural
-      thumb zone, and effectively an “edge” target you can slam into. Steppers are 44px tap targets, and the
-      destructive “Remove item” is separated from everything you tap often.
+      The purchase button is now large, full width (48px tall), and fixed to the bottom of the screen. That is where the thumb already rests when people hold a phone. It sits on the screen's edge, so you cannot overshoot it. The quantity buttons are finger-sized (44px), and “Remove an item” is placed away from the buttons people press often.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -238,19 +233,16 @@
     <div class="box">
       <h2>🔍 What changed</h2>
       <ul>
-        <li>The primary action went from an 11px corner link to a full-width 48px button at the bottom — bigger target, shorter travel, sitting in the thumb zone.</li>
-        <li>Full-width bottom placement acts like a screen edge: you can't overshoot it, so it's acquired almost instantly.</li>
-        <li>Quantity steppers grew from 14px to 44px — at or above the recommended minimum touch-target size.</li>
-        <li>The destructive “Remove item” moved away from frequent actions, so a near-miss no longer empties the cart.</li>
+        <li>The buy button went from small text in a corner (11px) to a large, full-width button at the bottom (48px tall). It is bigger, closer, and where the thumb naturally rests.</li>
+        <li>A button along the bottom edge is hard to miss. Your finger stops at the edge of the screen, so it lands on the button almost at once.</li>
+        <li>The quantity buttons grew from tiny (14px) to finger-sized (44px). That meets the minimum size experts recommend for touch screens.</li>
+        <li>“Remove an item” moved away from the buttons people use often. A small slip no longer empties the cart.</li>
       </ul>
     </div>
     <div class="box">
       <h2>💼 Explaining it to stakeholders</h2>
       <p class="pitch">
-        “Every extra millimeter of distance and every pixel we shave off a button adds time and errors to the exact
-        moment the customer is trying to pay us. Making the buy button big and putting it where the thumb already rests
-        is the cheapest conversion optimization we can ship — and separating ‘delete’ from ‘coupon’ stops accidental
-        cart wipes that we currently read as abandonment.”
+        “Every extra bit of distance, and every bit we shrink a button, adds time and mistakes at the exact moment the customer is trying to pay us. A big buy button where the thumb already rests is the cheapest way to win more completed sales. And moving ‘delete’ away from ‘coupon’ stops accidental empty carts, which our reports today count as customers who walked away.”
       </p>
     </div>
   </section>

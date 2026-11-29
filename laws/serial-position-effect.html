@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Serial Position Effect — Before &amp; After</title>
-  <meta name="description" content="A delivery app's nav with the money actions buried mid-list vs. anchored first and last. Primacy and recency decide what users remember.">
+  <meta name="description" content="A delivery app's menu bar with the money actions buried in the middle vs. placed first and last. People remember the first and last items best.">
   <link rel="canonical" href="https://laws-of-ux-examples.pagepost.app/laws/serial-position-effect.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Laws of UX · Examples">
   <meta property="og:title" content="Serial Position Effect — Before & After">
-  <meta property="og:description" content="A delivery app's nav with the money actions buried mid-list vs. anchored first and last. Primacy and recency decide what users remember.">
+  <meta property="og:description" content="A delivery app's menu bar with the money actions buried in the middle vs. placed first and last. People remember the first and last items best.">
   <meta property="og:url" content="https://laws-of-ux-examples.pagepost.app/laws/serial-position-effect.html">
   <meta property="og:image" content="https://laws-of-ux-examples.pagepost.app/assets/og/serial-position-effect.png">
   <meta property="og:image:width" content="1200">
@@ -121,10 +121,8 @@
     <h1>Serial Position Effect</h1>
     <p class="definition">Users have a propensity to best remember the first and last items in a series.</p>
     <p class="source-link"><a href="https://lawsofux.com/serial-position-effect/">Read the original on lawsofux.com &rarr;</a></p>
-    <p class="takeaway"><strong>The scenario:</strong> Snackly, a food-delivery app. Two series matter here: the five
-      slots of the bottom navigation bar, and the nine cards of a “Popular dishes” carousel. First and last positions
-      are the two memory anchors of any series — <em>primacy</em> and <em>recency</em> — yet the “before” spends both
-      anchors on low-value items and buries the money actions in the middle.</p>
+    <p class="plain-words"><strong>In plain words:</strong> in any list, people remember the first and last items best and forget the middle. Read someone a shopping list, and they will recall the bread at the start and the milk at the end.</p>
+    <p class="takeaway"><strong>The scenario:</strong> Snackly, a food-delivery app. Two lists matter here: the five buttons in the bar at the bottom of the screen, and the nine dishes in the “Popular dishes” row. People remember the first and last spots in any list best. The “before” version gives those spots to low-value items and hides the money-making ones in the middle.</p>
   </section>
 
   <div class="toggle" role="group" aria-label="Toggle before and after example">
@@ -136,10 +134,7 @@
   <section class="panel panel-before">
     <div class="callout bad">
       <strong>What's wrong here?</strong>
-      The nav bar reads [Promos · Orders · Home · Cart · Help] — Home and Cart, the two destinations users need
-      every session, sit in the forgettable middle while the anchor positions go to Promos and Help. In the carousel,
-      the restaurant's signature dish (its best seller) is card 5 of 9: the exact position users are least likely to
-      remember after scrolling past.
+      The bottom bar reads [Promos · Orders · Home · Cart · Help]. Home and Cart are what people use on every visit, but they sit in the easy-to-forget middle. The best spots, first and last, go to Promos and Help. In the dish row, the restaurant's signature dish (its best seller) is number 5 of 9. That is the spot people are least likely to remember after they scroll past it.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -192,9 +187,7 @@
   <section class="panel panel-after" hidden>
     <div class="callout good">
       <strong>What changed?</strong>
-      Same five tabs, reordered: [Home · Promos · Orders · Help · Cart]. Home takes the primacy slot, Cart the
-      recency slot — the two positions muscle memory finds without looking. In the carousel, the signature dish leads
-      (first impression) and the “Order again” shortcut closes the series (last thing seen before choosing).
+      Same five buttons, new order: [Home · Promos · Orders · Help · Cart]. Home is now first and Cart is now last. These are the two spots people find by habit, without looking. In the dish row, the signature dish now comes first, so it makes the first impression. An “Order again” shortcut comes last, so it is the final thing people see before they choose.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -248,20 +241,17 @@
     <div class="box">
       <h2>🔍 What changed</h2>
       <ul>
-        <li><strong>Primacy:</strong> the first item in a series gets rehearsed most and remembered best — so Home now opens the nav bar and the signature dish opens the carousel.</li>
-        <li><strong>Recency:</strong> the last item is freshest in memory when it's time to act — so Cart closes the nav bar and the “Order again” shortcut closes the carousel.</li>
-        <li>The middle positions, where recall is weakest, now hold the browse-y, lower-stakes items (Promos, Orders, Help).</li>
-        <li>Edge slots also help ergonomics: thumbs find the first and last tab without looking.</li>
-        <li>No tab or dish was added or removed — only the order changed.</li>
+        <li><strong>First place:</strong> people remember the first item best, because they see it first and most often. So Home now opens the bottom bar, and the signature dish opens the dish row.</li>
+        <li><strong>Last place:</strong> the last item is freshest in mind when it is time to decide. So Cart now closes the bottom bar, and the “Order again” shortcut closes the dish row.</li>
+        <li>The middle spots, which people remember least, now hold the less urgent items: Promos, Orders and Help.</li>
+        <li>Thumbs also find the first and last buttons more easily, without looking.</li>
+        <li>No button was added or removed — only the order changed. In the dish row, the “Order again” shortcut took the last spot from the lemonade.</li>
       </ul>
     </div>
     <div class="box">
       <h2>💼 Explaining it to stakeholders</h2>
       <p class="pitch">
-        “People reliably remember the first and last items in any row — the middle blurs. Right now our two
-        revenue-critical destinations, Home and Cart, sit in that blur while Promos and Help occupy the prime seats.
-        Reordering five tabs costs nothing to build, and it puts the actions that end in a purchase in the two
-        positions users find by muscle memory.”
+        “People remember the first and last items in any row. The middle blurs. Right now Home and Cart, the two buttons that lead to sales, sit in that blur, while Promos and Help get the best spots. Changing the order of five buttons costs nothing to build. It puts the buttons that lead to a purchase where customers find them by habit.”
       </p>
     </div>
   </section>

@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Postel's Law — Before &amp; After</title>
-  <meta name="description" content="A live phone field that rejects '+30 210 555 0199' vs. one that accepts any format and normalizes it. Be liberal in what you accept.">
+  <meta name="description" content="A live phone field that rejects '+30 210 555 0199' vs. one that accepts any format and tidies it up. Be flexible with what people type.">
   <link rel="canonical" href="https://laws-of-ux-examples.pagepost.app/laws/postels-law.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Laws of UX · Examples">
   <meta property="og:title" content="Postel's Law — Before & After">
-  <meta property="og:description" content="A live phone field that rejects '+30 210 555 0199' vs. one that accepts any format and normalizes it. Be liberal in what you accept.">
+  <meta property="og:description" content="A live phone field that rejects '+30 210 555 0199' vs. one that accepts any format and tidies it up. Be flexible with what people type.">
   <meta property="og:url" content="https://laws-of-ux-examples.pagepost.app/laws/postels-law.html">
   <meta property="og:image" content="https://laws-of-ux-examples.pagepost.app/assets/og/postels-law.png">
   <meta property="og:image:width" content="1200">
@@ -51,9 +51,8 @@
     <h1>Postel's Law</h1>
     <p class="definition">Be liberal in what you accept, and conservative in what you send.</p>
     <p class="source-link"><a href="https://lawsofux.com/postels-law/">Read the original on lawsofux.com &rarr;</a></p>
-    <p class="takeaway"><strong>The scenario:</strong> the phone-number field on the Fernvale Goods checkout. Both versions
-      below are <em>live — try them</em>. Each is pre-filled with a perfectly normal way people write their number:
-      “+30 210 555 0199”. Click away from the field (or press the button) and watch how each version treats it.</p>
+    <p class="plain-words"><strong>In plain words:</strong> accept what people give you in any sensible form, and tidy it up yourself before you pass it on. A good receptionist takes your phone number however you say it, and writes it down neatly.</p>
+    <p class="takeaway"><strong>The scenario:</strong> the phone-number field at checkout on Fernvale Goods. Both versions below <em>work — try them</em>. Each starts with a number written the way many people write it: “+30 210 555 0199”. Click outside the field, or press the button, and see how each version reacts.</p>
   </section>
 
   <div class="toggle" role="group" aria-label="Toggle before and after example">
@@ -65,9 +64,7 @@
   <section class="panel panel-before">
     <div class="callout bad">
       <strong>What's wrong here?</strong>
-      The form demands exactly 10 digits — no spaces, no dashes, no “+30”. A customer pasting their number the way it's
-      written on their own business card gets shouted at in red caps. The system pushed its parsing job onto the human.
-      Try clicking into the field and then away, or press “Continue to payment”.
+      The form wants exactly 10 digits: no spaces, no dashes, no “+30”. A customer who types the number as it appears on their own business card gets an error in red capital letters. The computer could clean up the number itself. Instead, it makes the customer do it. Click in the field and then outside it, or press “Continue to payment”.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -95,9 +92,7 @@
   <section class="panel panel-after" hidden>
     <div class="callout good">
       <strong>What changed?</strong>
-      Same field, same pre-filled number — but now the software is liberal in what it accepts: spaces, dashes, brackets,
-      and country codes are all fine. It quietly normalizes the input, then is conservative in what it sends onward — a
-      single canonical “+302105550199”. Try “210-555-0199” or “(210) 5550199” too.
+      Same field, same number. Now the form accepts spaces, dashes, brackets and country codes. That is the first half of the law, “liberal in what you accept”: be flexible with what customers type. Then the form quietly tidies the number into one standard form, “+302105550199”, before it saves it. That is the second half, “conservative in what you send”: pass on only clean, consistent data. Try “210-555-0199” or “(210) 5550199” too.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -126,19 +121,16 @@
     <div class="box">
       <h2>🔍 What changed</h2>
       <ul>
-        <li><em>Liberal in:</em> the field now accepts every common way people write a phone number — spaces, dashes, brackets, “+30”.</li>
-        <li><em>Conservative out:</em> whatever comes in, one canonical E.164-style number (+302105550199) is what gets stored and sent to the SMS gateway.</li>
-        <li>The harsh red “INVALID FORMAT” error became a calm confirmation of what we understood.</li>
-        <li>Normalizing punctuation is one line of code for us; retyping a number to satisfy a regex was friction for every customer.</li>
+        <li><em>Flexible with what comes in:</em> the field accepts every common way people write a phone number — spaces, dashes, brackets, “+30”.</li>
+        <li><em>Strict with what goes out:</em> whatever the customer types, we save one standard version (+302105550199) and send that to the text-message service.</li>
+        <li>The harsh red “INVALID FORMAT” error became a calm message that shows the number we understood.</li>
+        <li>Cleaning up spaces and dashes is a small job for our developers, done once. Retyping a number to please the form was a job for every customer.</li>
       </ul>
     </div>
     <div class="box">
       <h2>💼 Explaining it to stakeholders</h2>
       <p class="pitch">
-        “Every ‘invalid format’ error at checkout is us rejecting a paying customer over punctuation. People copy their
-        phone number from their contacts card, with spaces and a country code — that's not bad data, it's normal data.
-        By accepting any reasonable format and normalizing it ourselves, we keep our systems receiving one clean,
-        consistent value while removing a proven abandonment point from the highest-value page we own.”
+        “Every ‘invalid format’ error at checkout means we turn away a paying customer over a few spaces or dashes. People copy their number from their contacts, with spaces and a country code. That is normal, not wrong. If we accept any sensible format and tidy it up ourselves, our systems still get one clean number. And we remove a known reason why people give up on our most valuable page.”
       </p>
     </div>
   </section>

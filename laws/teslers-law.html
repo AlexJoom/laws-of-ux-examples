@@ -62,9 +62,8 @@
     <h1>Tesler's Law</h1>
     <p class="definition">For any system there is a certain amount of complexity which cannot be reduced.</p>
     <p class="source-link"><a href="https://lawsofux.com/teslers-law/">Read the original on lawsofux.com &rarr;</a></p>
-    <p class="takeaway"><strong>The scenario:</strong> searching for a flight on Velocair. Airports really do have IATA
-      codes, fares really do have classes, and dates really do need parsing — that complexity can't be deleted. The only
-      question Tesler's Law asks is: <em>who deals with it — the customer, or our software?</em></p>
+    <p class="plain-words"><strong>In plain words:</strong> some work can't be removed, only moved. Either the customer does it or our software does. A taxi driver who knows the city saves you from reading a map.</p>
+    <p class="takeaway"><strong>The scenario:</strong> searching for a flight on Velocair. Airports really do have 3-letter codes, tickets really do come in many price types, and dates really do need to be read correctly. That work can't be deleted. Tesler's Law asks only one question: <em>who does it — the customer, or our software?</em></p>
   </section>
 
   <div class="toggle" role="group" aria-label="Toggle before and after example">
@@ -76,9 +75,7 @@
   <section class="panel panel-before">
     <div class="callout bad">
       <strong>What's wrong here?</strong>
-      The airline's internal complexity is handed straight to the traveler: memorize 3-letter IATA codes, type dates in
-      one exact format, decode raw fare-class letters (Y? K? T?), and look up your own country calling code. The system
-      does the least work possible — so the customer does the most.
+      The airline hands its internal complexity straight to the traveler. The traveler must know the 3-letter airport code, type dates in one exact format, and understand ticket types shown only as single letters (Y? K? T?). They must also look up their own country dialing code. The system does as little work as possible, so the customer does the most.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -142,9 +139,7 @@
   <section class="panel panel-after" hidden>
     <div class="callout good">
       <strong>What changed?</strong>
-      Not one gram of complexity was deleted — it was <em>relocated</em>. The software now maps city names to IATA codes,
-      parses human dates, translates fare classes into plain language, and detects the phone country. The traveler types
-      what they know; the system translates it into what the airline needs.
+      No complexity was removed. It was <em>moved</em> from the customer to the software. The software now turns city names into airport codes, understands dates written in everyday words, describes ticket types in plain language, and finds the phone's country by itself. The traveler types what they know. The system turns it into what the airline needs.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -207,21 +202,17 @@
     <div class="box">
       <h2>🔍 What changed</h2>
       <ul>
-        <li>IATA codes still exist — but an autocomplete maps “ath” → “Athens (ATH)” so the software does the lookup, not the traveler.</li>
-        <li>Strict DD/MM/YYYY input replaced by a forgiving parser: “12 Oct” and “next Friday” both work.</li>
-        <li>Raw booking-class letters (Y, M, K, T…) translated into three plain-language fares; the mapping happens behind the scenes.</li>
-        <li>Country calling code auto-detected instead of demanded, with a one-click override.</li>
-        <li>Total system complexity is unchanged — it moved from the form fields into the code, where it's handled once instead of by every customer.</li>
+        <li>Airport codes still exist. But when the traveler types “ath”, a suggestion list offers “Athens, Greece (ATH)”. The software looks up the code, not the traveler.</li>
+        <li>The strict DD/MM/YYYY date rule is gone. The form now understands “12 Oct” and “next Friday”.</li>
+        <li>The single-letter ticket codes (Y, M, K, T…) became three plain fares, such as “Economy Light — hand luggage only”. The software matches them to the airline's codes in the background.</li>
+        <li>The country dialing code is filled in automatically, with a “change” link if it is wrong.</li>
+        <li>The total work is the same. It moved from the form into the software, where we handle it once instead of every customer handling it every time.</li>
       </ul>
     </div>
     <div class="box">
       <h2>💼 Explaining it to stakeholders</h2>
       <p class="pitch">
-        “The complexity in flight booking is irreducible — airport codes, fare classes, and date parsing have to be
-        handled by <em>someone</em>. Today that someone is every single customer, on every single booking, and they pay
-        for it in errors and abandonment. If we move that work into our software, we solve it once and it's solved for
-        everyone. Engineering absorbing a week of complexity so thousands of customers never see it is the best trade
-        on our roadmap.”
+        “Some complexity in flight booking can't be removed. Airport codes, ticket types and date formats must be handled by <em>someone</em>. Today that someone is every customer, on every booking, and it costs us in mistakes and lost sales. If our software does that work, we solve it once, for everyone. A week of engineering work so that thousands of customers never see the problem is the best trade on our roadmap.”
       </p>
     </div>
   </section>

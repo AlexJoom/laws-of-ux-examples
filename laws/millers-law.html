@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miller's Law — Before &amp; After</title>
-  <meta name="description" content="A 16-character gift-card code, unchunked vs. auto-grouped as you type. Working memory holds about 7 items — chunk information to match.">
+  <meta name="description" content="A 16-character gift-card code in one long run vs. split into groups as you type. People hold only about 7 items in mind — split information to match.">
   <link rel="canonical" href="https://laws-of-ux-examples.pagepost.app/laws/millers-law.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Laws of UX · Examples">
   <meta property="og:title" content="Miller's Law — Before & After">
-  <meta property="og:description" content="A 16-character gift-card code, unchunked vs. auto-grouped as you type. Working memory holds about 7 items — chunk information to match.">
+  <meta property="og:description" content="A 16-character gift-card code in one long run vs. split into groups as you type. People hold only about 7 items in mind — split information to match.">
   <meta property="og:url" content="https://laws-of-ux-examples.pagepost.app/laws/millers-law.html">
   <meta property="og:image" content="https://laws-of-ux-examples.pagepost.app/assets/og/millers-law.png">
   <meta property="og:image:width" content="1200">
@@ -82,9 +82,10 @@
     <h1>Miller's Law</h1>
     <p class="definition">The average person can only keep 7 (plus or minus 2) items in their working memory.</p>
     <p class="source-link"><a href="https://lawsofux.com/millers-law/">Read the original on lawsofux.com &rarr;</a></p>
-    <p class="takeaway"><strong>The scenario:</strong> redeeming a gift card during checkout. The customer is reading a
-      16-character code off a physical card and typing it in — a pure working-memory task. Chunking is why phone numbers
-      and credit-card numbers are always written in groups. The “after” input is <em>live — try typing in it</em>.</p>
+    <p class="plain-words"><strong>In plain words:</strong> People can hold only a few things in their head at once — about seven. That is why we write a phone number as 210 555 0199, not 2105550199.</p>
+    <p class="takeaway"><strong>The scenario:</strong> a customer pays with a gift card at checkout. They read a
+      16-character code off the card and type it in, so they must keep the code in their head while they type. This is
+      why phone numbers and card numbers are printed in small groups. The “after” box is <em>live — try typing in it</em>.</p>
   </section>
 
   <div class="toggle" role="group" aria-label="Toggle before and after example">
@@ -96,9 +97,9 @@
   <section class="panel panel-before">
     <div class="callout bad">
       <strong>What's wrong here?</strong>
-      Sixteen characters in one unbroken run. To copy it from the card, the customer must hold far more than 7 items
-      in working memory — so they lose their place, mistype, and get a generic “invalid code” error. Below it, the
-      order summary crams five figures into one run-on sentence the eye can't verify at a glance.
+      The 16 characters run together with no breaks. That is far more than the 7 or so items a person can hold
+      in mind at once. So customers lose their place, make typing mistakes and get a vague “invalid code” error. Below
+      it, the order summary packs five amounts into one long sentence. Nobody can check those numbers at a glance.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -136,9 +137,9 @@
   <section class="panel panel-after" hidden>
     <div class="callout good">
       <strong>What changed?</strong>
-      Same 16 characters — now grouped in fours as you type: <code>GH7K-P2M9-XQ4W-L8RT</code>. Four chunks of four sit
-      comfortably inside working memory, exactly like phone and card numbers. And the order summary became five
-      scannable lines, so each figure is one glance, not a parsing exercise. Try typing in the field.
+      Same 16 characters, now split into groups of four as you type: <code>GH7K-P2M9-XQ4W-L8RT</code>. Four
+      short groups are easy to hold in mind, just like a phone or card number. The order summary is now five short
+      lines, one amount per line, so each figure takes one glance. Try typing in the box.
     </div>
     <div class="demo-frame">
       <div class="frame-bar">
@@ -181,20 +182,20 @@
     <div class="box">
       <h2>🔍 What changed</h2>
       <ul>
-        <li>One 16-character blur → four chunks of four (<code>GH7K-P2M9-XQ4W-L8RT</code>), auto-formatted as you type.</li>
-        <li>Chunking works <em>with</em> working memory, not against it — the same trick behind phone numbers and card numbers.</li>
-        <li>Grouping also makes verification possible: you can compare chunk-by-chunk against the physical card and spot exactly where a typo is.</li>
-        <li>The run-on order summary became a 5-line table — one fact per line, total visually anchored at the bottom.</li>
-        <li>Nothing was removed or simplified away; the same information was just organized into memorable units.</li>
+        <li>One long 16-character string → four groups of four (<code>GH7K-P2M9-XQ4W-L8RT</code>). The dashes appear on their own as you type.</li>
+        <li>Small groups fit how human memory works. Phone numbers and card numbers use the same trick.</li>
+        <li>Groups also make checking easy. The customer compares one group at a time with the card and sees exactly where a typo is.</li>
+        <li>The long order-summary sentence became a 5-line table: one item per line, with the total at the bottom.</li>
+        <li>Nothing was removed. The same information is just split into pieces that are easy to remember.</li>
       </ul>
     </div>
     <div class="box">
       <h2>💼 Explaining it to stakeholders</h2>
       <p class="pitch">
-        “There's a reason no one prints phone numbers as ten unbroken digits. Our gift-card field asks customers to
-        juggle sixteen characters at once, and every mistype is a support ticket or an abandoned cart at the moment
-        they're trying to give us money. Grouping the code in fours is a tiny frontend change that cuts entry errors
-        and makes the checkout feel effortless.”
+        “Nobody prints a phone number as ten digits in a row. Our gift-card box asks customers to keep sixteen
+        characters in their head at once. Every typing mistake becomes a support ticket or a lost sale — right when the
+        customer is trying to pay us. Splitting the code into groups of four is a small change. It cuts typing errors
+        and makes checkout feel easy.”
       </p>
     </div>
   </section>
