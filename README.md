@@ -11,12 +11,19 @@ Every page also includes a "What changed" breakdown and a ready-made
 
 ## Who is this for
 
-- **Juniors in UX/UI and product design** — direction: build design intuition by
-  watching each law break a real interface and then fix it, instead of memorizing theory.
-- **Product managers and business managers** — efficiency: every demo is a 60-second
-  design review with the problem, the fix, and the business case attached.
-- **Designers of any level** — authority: win reviews with evidence instead of opinion.
-  Show the law working, cite the research, and read the stakeholder pitch out loud.
+In order of priority:
+
+1. **Business people who make decisions** — no design knowledge needed. Every demo is a
+   one-minute review in plain words: the problem, the fix, and what it means for sales,
+   support calls and trust.
+2. **Designers who must convince others** — win reviews with evidence instead of opinion.
+   Show the law working, cite the research, and read the stakeholder pitch out loud.
+3. **Junior developers who build the screens** — learn why sizes, gaps and error messages
+   matter by watching each law break a real interface and then fix it, with short, readable
+   HTML and CSS behind every demo.
+
+All page text is written for the first group: short sentences, everyday words, no design
+jargon without an explanation.
 
 ## Running it
 
